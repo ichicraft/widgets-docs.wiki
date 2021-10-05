@@ -16,7 +16,56 @@ You can either follow the instructions in option 1 or check out what changed you
 
 - Update `config\manifest.config.ts`
   - Add key-value `manifestVersion: 2` to configuration, this tells the Widget Board to use new loader with support for externals.
-  - (optional but recommended) Add property `externals` to configuration and point dependencies to CDN module location
+  - (optional but recommended) Add property `externals` to configuration and point dependencies to CDN module location. 
+
+- About the new `externals` property
+  - Use intellisense to see how the property can be defined or see example below
+  - Try to use the same versions and CDN locations across different widgets to get the most out of 'dependency sharing'
+  - Use AMD, UMD or global modules. ES6 modules are not yet supported
+
+Ichicraft out-of-the-box widgets currently use the following externals. This is also the default configuration for new widgets scaffolded by our Yeoman generator:
+
+``` js
+    externals: {
+        react: {
+            path: 'https://cdn.jsdelivr.net/npm/react@16.8.0/umd/react.production.min.js',
+        },
+        'react-dom': {
+            path: 'https://cdn.jsdelivr.net/npm/react-dom@16.8.0/umd/react-dom.production.min.js',
+            dependencyMappings: {
+                react: 'react',
+            },
+        },
+        '@fluentui/react': {
+            path: 'https://cdn.jsdelivr.net/npm/@fluentui/react@8.34.1/dist/fluentui-react.umd.js',
+            dependencyMappings: {
+                React: 'react',
+                ReactDOM: 'react-dom',
+            },
+        },
+        i18next: {
+            path: 'https://cdn.jsdelivr.net/npm/i18next@20.6.1/dist/umd/i18next.min.js',
+        },
+        'react-i18next': {
+            path: 'https://cdn.jsdelivr.net/npm/react-i18next@11.12.0/dist/amd/react-i18next.min.js',
+            dependencyMappings: {
+                react: 'react',
+            },
+        },
+    }
+```
+
+- Update `webpack.common.ts` by adding the following block at the bottom of the file, right above `export default config`:
+
+``` js
+// Keep some of the dependencies out of the bundle, as defined in the manifest config
+// These will be loaded by the Widget Board solution
+config.externals = {};
+Object.keys(manifestConfig.externals)?.forEach((e) => {
+    config.externals[e] = e;
+});
+```
+
 
 ### Option 2: Manually compare
 

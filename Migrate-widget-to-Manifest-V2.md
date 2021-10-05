@@ -58,9 +58,7 @@ Ichicraft out-of-the-box widgets currently use the following externals. This is 
 - Make sure you've got the correct versions in your `package.json`. For the externals above this results in the following:
 
 ``` js
-        "@fluentui/common-styles": "^1.0.17",
         "@fluentui/react": "8.34.2",
-        "@ichicraft/widgets-widget-base": "^1.7.2",
         "i18next": "20.6.1",
         "react": "16.8.6",
         "react-dom": "16.8.6",

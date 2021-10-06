@@ -65,7 +65,18 @@ _Ichicraft out-of-the-box widgets currently use the following externals. This is
         "react-i18next": "11.12.0",
 ```
 
-- Note that `@fluentui/react` is listed in the externals and package.json. This is the React component library **version 8** of Fluent UI (fka UI Fabric), replacing `office-ui-fabric-react`. If you're using Fluent UI, we recommend upgrading to version 8 and share the externalized `@fluentui/react` we also use for Ichicraft built-in widgets. To read more about migrating 
+- Note that `@fluentui/react` is listed in the externals and package.json. This is **version 8** of the React component library of Fluent UI (fka UI Fabric), replacing `office-ui-fabric-react`. If you're using Fluent UI, we recommend upgrading to version 8 and 'share' the externalized `@fluentui/react` we also use for Ichicraft built-in widgets. To read more about migrating from 7 to 8, go to [https://github.com/microsoft/fluentui/wiki/Version-8-migration-guide](Fluent UI Migration guide).
+
+_To make sure the Fluent UI React library isn't bundled together with the package, it's important to import components using the root of the library. So don't use deep-references because this will include the library in the bundle:_
+
+``` js
+// Good
+import { Icon, Stack, StackItem } from '@fluentui/react';
+
+// Bad
+import { Icon } from '@fluentui/react/lib/Icon';
+import { Stack, StackItem } from '@fluentui/react/lib/Stack';
+```
 
 - Update `webpack.common.ts` (or `webpack.prod.ts` if you only want to load externals in production builds) by inserting the following block at the bottom of the file, right above `export default config`:
 

@@ -23,7 +23,7 @@ You can either follow the instructions in option 1 or check out what changed you
   - Try to use the same versions and CDN locations across different widgets to get the most out of 'dependency sharing'
   - Use AMD, UMD or global modules. ES6 modules are not yet supported
 
-Ichicraft out-of-the-box widgets currently use the following externals. This is also the default configuration for new widgets scaffolded by our Yeoman generator:
+_Ichicraft out-of-the-box widgets currently use the following externals. This is also the default configuration for new widgets scaffolded by our Yeoman generator:_
 
 ``` js
     externals: {
@@ -55,7 +55,7 @@ Ichicraft out-of-the-box widgets currently use the following externals. This is 
     }
 ```
 
-- Make sure you've got the correct versions in your `package.json`. For the externals above this results in the following:
+- Make sure you've got the correct versions in your `package.json`. For the externals mentioned above this results in the following:
 
 ``` js
         "@fluentui/react": "8.34.2",
@@ -65,7 +65,9 @@ Ichicraft out-of-the-box widgets currently use the following externals. This is 
         "react-i18next": "11.12.0",
 ```
 
-- Update `webpack.common.ts` by adding the following block at the bottom of the file, right above `export default config`:
+- Note that `@fluentui/react` is listed in the externals and package.json. This is the React component library **version 8** of Fluent UI (fka UI Fabric), replacing `office-ui-fabric-react`. If you're using Fluent UI, we recommend upgrading to version 8 and share the externalized `@fluentui/react` we also use for Ichicraft built-in widgets. To read more about migrating 
+
+- Update `webpack.common.ts` (or `webpack.prod.ts` if you only want to load externals in production builds) by inserting the following block at the bottom of the file, right above `export default config`:
 
 ``` js
 // Keep some of the dependencies out of the bundle, as defined in the manifest config
@@ -75,7 +77,6 @@ Object.keys(manifestConfig.externals)?.forEach((e) => {
     config.externals[e] = e;
 });
 ```
-
 
 
 

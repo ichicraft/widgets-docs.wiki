@@ -65,9 +65,9 @@ _Ichicraft out-of-the-box widgets currently use the following externals. This is
         "react-i18next": "11.12.0",
 ```
 
-- Note that `@fluentui/react` is listed in the externals and package.json. This is **version 8** of the React component library of Fluent UI (fka UI Fabric), replacing `office-ui-fabric-react`. If you're using Fluent UI, we recommend upgrading to version 8 and 'share' the externalized `@fluentui/react` we also use for Ichicraft built-in widgets. To read more about migrating from 7 to 8, go to [https://github.com/microsoft/fluentui/wiki/Version-8-migration-guide](Fluent UI Migration guide).
+- Note that `@fluentui/react` is listed in the externals and package.json. This is **version 8** of the React component library of Fluent UI (fka UI Fabric), replacing `office-ui-fabric-react`. If you're using Fluent UI, we recommend upgrading to version 8 and 'share' the externalized `@fluentui/react` we also use for Ichicraft built-in widgets. To read more about migrating from Fluent UI 7 to 8, go to [https://github.com/microsoft/fluentui/wiki/Version-8-migration-guide](Fluent UI Migration guide).
 
-_To make sure the Fluent UI React library isn't bundled together with the package, it's important to import components using the root of the library. So don't use deep-references because this will include the library in the bundle:_
+_To make sure the Fluent UI React library (or parts thereof) isn't bundled together with the package, it's important to import components from the root of the library. So don't use deep-references because this would cause Webpack to include the library in the bundle:_
 
 ``` js
 // Good
@@ -89,7 +89,8 @@ Object.keys(manifestConfig.externals)?.forEach((e) => {
 });
 ```
 
-
+- To test your new widget using the new externals, run `npm run start`. (Reminder: make sure you updated `webpack.common.ts` so you can test loading files from the CDN in dev-mode too.)
+- Now build the widget and deploy it using the newly generated manifest.json file.
 
 ### Option 2: Manually compare
 

@@ -12,6 +12,8 @@ You can either follow the instructions in option 1 or check out what changed you
 
 ### Option 1: Minimal path to V2
 
+- Go to the source code of your custom widget
+
 - Install latest version of `@ichicraft/widgets-widget-base` dependency, this adds support for new properties `manifestVersion` and `externals` to the `manifest.config.ts` file.
 
 - Update `config\manifest.config.ts`

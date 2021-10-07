@@ -3,11 +3,11 @@
 Because 'externals' are now supported!
 This allows you to keep the widget bundle size small(er) and depend on modules (dependencies) loaded centrally by the Widget Board solution.
 
-## Is it necessary?
+## Do I need to?
 
 No, V1 is still supported. It's just that you're missing out on some optimizations.
 
-## How?
+## How would I do it?
 You can either follow the instructions in option 1 or check out what changed yourself by following the steps in option 2.
 
 ### Option 1: Minimal path to V2

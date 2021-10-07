@@ -80,6 +80,12 @@ import { Icon } from '@fluentui/react/lib/Icon';
 import { Stack, StackItem } from '@fluentui/react/lib/Stack';
 ```
 
+- Update `webpack.common.ts` and replace the `output.library` and `output.libraryTarget` properties with this:
+``` js
+    library: `widget_${manifestConfig.id.replace(/-/g, '_')}`,
+    libraryTarget: 'amd',
+```
+
 - Update `webpack.common.ts` (or `webpack.prod.ts` if you only want to load externals in production builds) by inserting the following block at the bottom of the file, right above `export default config`:
 
 ``` js
